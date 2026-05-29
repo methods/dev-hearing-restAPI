@@ -8,9 +8,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import uk.gov.hmcts.reform.dataViewstoreRestApi.dto.HearingResponse;
 import uk.gov.hmcts.reform.dataViewstoreRestApi.dto.HearingDetailedResponse;
 import uk.gov.hmcts.reform.dataViewstoreRestApi.service.HearingService;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -22,6 +24,11 @@ public class HearingController {
 
     public HearingController(HearingService hearingService) {
         this.hearingService = hearingService;
+    }
+
+    @GetMapping("/hearings")
+    public ResponseEntity<List<HearingResponse>> getHearings() {
+        return ResponseEntity.ok(hearingService.getAllHearings());
     }
 
     @GetMapping("/{id}")

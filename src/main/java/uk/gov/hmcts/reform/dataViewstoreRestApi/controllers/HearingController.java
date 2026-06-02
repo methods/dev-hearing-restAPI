@@ -32,7 +32,7 @@ public class HearingController {
         this.hearingService = hearingService;
     }
 
-    @GetMapping("/hearings")
+    @GetMapping("")
     public ResponseEntity<List<HearingResponse>> getHearings() {
         return ResponseEntity.ok(hearingService.getAllHearings());
     }

@@ -9,6 +9,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import uk.gov.hmcts.reform.dataViewstoreRestApi.controllers.HearingController;
 import uk.gov.hmcts.reform.dataViewstoreRestApi.dto.HearingDetailedResponse;
+import uk.gov.hmcts.reform.dataViewstoreRestApi.exception.HearingNotFoundException;
 import uk.gov.hmcts.reform.dataViewstoreRestApi.service.HearingService;
 
 import java.time.LocalDate;
@@ -73,6 +74,20 @@ public class HearingControllerTest {
                 // AND the id matches
                 .andExpect(jsonPath("$.id").value(id.toString()));
 
+        }
+
+        @Test
+        void shouldReturn404WhenHearingDoesNotExist() throws Exception {
+            // GIVEN a non-existend Hearing id
+            UUID id = UUID.randomUUID();
+            // AND a Service configured to return it
+            when(hearingService.getHearingById(id))
+                .thenThrow(new HearingNotFoundException(id));
+
+            // WHEN a GET request is sent to the endpoint
+            // THEN 404 Not Found should be returned
+            mockMvc.perform(get("/hearings/{id}", id))
+                .andExpect(status().isNotFound());
         }
     }
 

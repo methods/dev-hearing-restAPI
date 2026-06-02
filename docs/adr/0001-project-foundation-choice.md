@@ -3,7 +3,7 @@ This ADR follows 'The ADR GitHub Organization' (https://github.com/architecture-
 structure.
 
 ## Status
-Evaluating / Spike in Progress
+Proposed
 
 ## Context
 The goal of this project is to build an API-based regression test suite for the MI Assembly Area. It serves two primary purposes:

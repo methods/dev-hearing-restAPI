@@ -39,7 +39,7 @@ Starting a fresh Spring Boot project using Spring Initializr.
 Our final choice will be based on the following criteria:
 1. **Build Performance:** The time it takes to run `./gradlew build`. The Greenfield approach theoretically reduces this to under 10 seconds by bypassing hidden HMCTS plugins.
 2. **Maintenance Effort:** Evaluating whether it is more arduous to maintain a heavily-pruned template (which might break if HMCTS plugins update) versus a standalone Greenfield project.
-3. **Code Clarity :** How easy is it for other developers to make sense and get up and running. Does the downgraded template confuse a new user more, compared to a clean Greenfield 30-line `build.gradle`?
+3. **Code Clarity:** How easy is it for other developers to make sense and get up and running. Does the downgraded template confuse a new user more, compared to a clean Greenfield 30-line `build.gradle`?
 
 ## Consequences & Risks
 - **If we choose Option A (Template):** We maintain the "look and feel" of an HMCTS project, but risk leaving behind hidden configurations that slow down local development.

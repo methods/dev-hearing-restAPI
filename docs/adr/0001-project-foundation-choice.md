@@ -1,4 +1,4 @@
-# ADR 1: Evaluation of Project Foundation (Template vs. Greenfield)
+# ADR 0001: Evaluation of Project Foundation (Template vs. Greenfield)
 This ADR follows 'The ADR GitHub Organization' (https://github.com/architecture-decision-record/architecture-decision-record) ADR standards which recommends the docs/adr folder
 structure.
 

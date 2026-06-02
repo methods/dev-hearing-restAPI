@@ -1,5 +1,18 @@
-# mi-dev
+# mireportdataviewstore read-only REST API
 
+A simple Spring Boot API designed to connect to the **mireportdataviewstore** database on a developer's local
+machine via port forwarding. This API exposes **read-only endpoints**, is intended for developers to query database
+state locally and to facilitate **API-based regression testing** for the MI Assembly Area with **Postman test scripts**.
+
+---
+
+## Prerequisites
+
+- Java 21
+- Gradle (included vai ./gradlew wrapper)
+- Database Access: A connection to the HMCTS mireportdataviewstore PostgreSQL instance (requires port-forwarding/VPN).
+
+---
 ## Building and deploying the application
 
 ### Building the application
@@ -7,38 +20,23 @@
 The project uses [Gradle](https://gradle.org) as a build tool. It already contains
 `./gradlew` wrapper script, so there's no need to install gradle.
 
-To build the project execute the following command:
+To compile the code and run all tests:
 
 ```bash
   ./gradlew build
 ```
+Note: If you wish to skip tests for a faster build, use ./gradlew assemble.
 
 ### Running the application
 
-Create the image of the application by executing the following command:
+To start the API locally:
 
+To run the application
 ```bash
-  ./gradlew assemble
+  ./gradlew bootRun
 ```
 
-Note: Docker Compose V2 is highly recommended for building and running the application.
-In the Compose V2 old `docker-compose` command is replaced with `docker compose`.
-
-Create docker image:
-
-```bash
-  docker compose build
-```
-
-Run the distribution (created in `build/install/mi-dev` directory)
-by executing the following command:
-
-```bash
-  docker compose up
-```
-
-This will start the API container exposing the application's port
-(set to `4550` in this template app).
+### Verifying the application
 
 In order to test if the application is up, you can call its health endpoint:
 
@@ -52,35 +50,21 @@ You should get a response similar to this:
   {"status":"UP","diskSpace":{"status":"UP","total":249644974080,"free":137188298752,"threshold":10485760}}
 ```
 
-### Alternative script to run application
+### API Documentation & Interaction
+This project includes **Swagger UI**, which allows you to view and interact with the endpoints directly from your
+browser:
+URL: http://localhost:4550/swagger-ui.html
 
-To skip all the setting up and building, just execute the following command:
 
-```bash
-./bin/run-in-docker.sh
-```
+### Local Setup & Configuration
+1. Edit `src/test/resources/application-integration.yaml.template` with your local PostgreSQL credentials.
+2. Check `application-integration.yaml` is in `.gitignore`.
 
-For more information:
+### Documentation
+For information on the architectural decisions made for this project, please refer to the Architecture Decision Records:
+[ADR-0001](docs/adr/0001-project-foundation-choice.md)
 
-```bash
-./bin/run-in-docker.sh -h
-```
 
-Script includes bare minimum environment variables necessary to start api instance. Whenever any variable is changed or any other script regarding docker image/container build, the suggested way to ensure all is cleaned up properly is by this command:
-
-```bash
-docker compose rm
-```
-
-It clears stopped containers correctly. Might consider removing clutter of images too, especially the ones fiddled with:
-
-```bash
-docker images
-
-docker image rm <image-id>
-```
-
-There is no need to remove postgres and java or similar core images.
 
 ## License
 
